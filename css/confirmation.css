@@ -1,0 +1,17 @@
+
+.confirm-wrap { max-width:580px; margin:0 auto; padding:52px 20px; text-align:center; }
+.confirm-icon { font-size:4.5rem; display:block; margin-bottom:18px; animation:popIn .5s cubic-bezier(.175,.885,.32,1.275); }
+.confirm-wrap h2 { font-family:'Playfair Display',serif; font-size:1.9rem; color:var(--gold-light); margin-bottom:9px; }
+.confirm-wrap > p { color:var(--muted); margin-bottom:26px; line-height:1.65; }
+.confirm-card { background:var(--white); border-radius:var(--radius); padding:24px; text-align:left; border:1.5px solid var(--border); box-shadow:var(--shadow); margin-bottom:22px; border-top:3px solid var(--blue); }
+.cr { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border); font-size:.88rem; }
+.cr:last-child { border:none; }
+.cr .lbl { color:var(--muted); }
+.cr .val { font-weight:600; color:var(--gold-light); }
+.ref-code { font-family:monospace; background:var(--plum-mid); color:#fff; padding:3px 10px; border-radius:4px; }
+.confirm-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.confirm-actions a { display:inline-block; padding:12px 26px; border-radius:var(--radius-sm); font-weight:600; font-size:.92rem; transition:all .15s; }
+.confirm-actions .btn-primary { background:var(--blue); color:#fff; border:none; }
+.confirm-actions .btn-primary:hover { background:var(--blue-dark); }
+.confirm-actions .btn-outline { background:var(--plum-mist); color:var(--gold-light); border:2px solid var(--blue); }
+.confirm-actions .btn-outline:hover { background:var(--blue); color:#fff; }

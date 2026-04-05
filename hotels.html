@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôtels en Haïti — AyitiStay</title>
+    <meta name="description" content="Trouvez et réservez les meilleurs hôtels en Haïti : filtres par ville, étoiles, prix et équipements.">
+
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/hotels.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+             <p style="color: white;">Ayiti<span>Stay</span></p>
+        <span class="logo-ht">🇭🇹 HT</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html"    class="nav-link">🏠 Accueil</a>
+        <a href="hotels.html"   class="nav-link active">🔍 Hôtels</a>
+        <a href="favoris.html"  class="nav-link hide-mobile">❤️ Favoris</a>
+        <a href="about.html"    class="nav-link hide-mobile">ℹ️ À propos</a>
+        <div id="navAuthZone" style="display:flex; gap:6px; align-items:center;">
+            <button class="nav-btn" onclick="showModal('login')">Connexion</button>
+            <button class="nav-btn" style="background:rgba(78,42,79,.45); border:1px solid rgba(201,169,110,.28); color:var(--gold-light);" onclick="showModal('register')">Inscription</button>
+        </div>
+        <div id="navUserZone" style="display:none; gap:6px; align-items:center;">
+            <div class="nav-avatar" id="navInitials" onclick="window.location.href='profil.html'">JS</div>
+            <span id="navUserName" onclick="window.location.href='profil.html'" style="cursor:pointer;">Jean S.</span>
+            <button class="nav-btn-outline" id="navLogoutBtn">Déco</button>
+        </div>
+    </div>
+</nav>
+
+<div class="hotels-hero">
+    <div class="search-box-hotels">
+
+        <div class="sf" style="flex:2">
+            <label>🗺 Destination</label>
+            <select id="searchVille">
+                <option value="">Toutes les villes</option>
+                <option>Pétionville</option>
+                <option>Port-au-Prince</option>
+                <option>Jacmel</option>
+                <option>Cap-Haïtien</option>
+                <option>Côte des Arcadins</option>
+                <option>Montrouis</option>
+                <option>Arcahaie</option>
+                <option>Kenscoff</option>
+            </select>
+        </div>
+
+        <div class="sf">
+            <label>📅 Arrivée</label>
+            <input type="date" id="searchCheckin">
+        </div>
+
+        <div class="sf">
+            <label>📅 Départ</label>
+            <input type="date" id="searchCheckout">
+        </div>
+
+        <div class="sf" style="min-width:120px">
+            <label>👤 Voyageurs</label>
+            <select id="searchGuests">
+                <option>1 adulte</option>
+                <option selected>2 adultes</option>
+                <option>2 adultes, 1 enfant</option>
+                <option>2 adultes, 2 enfants</option>
+            </select>
+        </div>
+
+        <button class="btn-coral" onclick="applySearch()">🔍 Chercher</button>
+    </div>
+</div>
+
+<div class="filters-bar">
+
+    <span class="filters-label">Filtres :</span>
+
+    
+    <button class="chip active" onclick="setFilter('all', this)">Tous</button>
+    <button class="chip" onclick="setFilter('stars-5', this)">⭐⭐⭐⭐⭐</button>
+    <button class="chip" onclick="setFilter('stars-4', this)">⭐⭐⭐⭐</button>
+    <button class="chip" onclick="setFilter('stars-3', this)">⭐⭐⭐</button>
+
+    
+    <button class="chip" onclick="setFilter('price-low', this)">Moins de $100</button>
+    <button class="chip" onclick="setFilter('price-mid', this)">$100 – $200</button>
+    <button class="chip" onclick="setFilter('price-high', this)">$200+</button>
+
+    
+    <button class="chip" onclick="setFilter('piscine', this)">🏊 Piscine</button>
+    <button class="chip" onclick="setFilter('plage', this)">🏖️ Plage</button>
+    <button class="chip" onclick="setFilter('spa', this)">💆 Spa</button>
+
+    
+    <select class="sort-select" id="sortSelect" onchange="sortResults()">
+        <option value="">Trier par</option>
+        <option value="recommended">Recommandés</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="stars-desc">Étoiles</option>
+        <option value="score-desc">Meilleure note</option>
+    </select>
+</div>
+
+<section class="section">
+
+    <div class="results-header">
+        <div>
+            <h1 class="section-title" id="resultsTitle">Tous les hôtels en Haïti</h1>
+            <p class="section-sub"  id="resultsSub">16 établissements disponibles</p>
+        </div>
+    </div>
+
+    
+    <div class="hotels-list" id="hotelsList"></div>
+
+</section>
+
+<div class="modal-overlay" id="authModal">
+    <div class="modal">
+        <div id="loginForm">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Bienvenue 👋</h2>
+            <p>Connectez-vous pour gérer vos réservations</p>
+            <div class="modal-field"><label>Email</label><input type="email" id="loginEmail" placeholder="votre@email.com"></div>
+            <div class="modal-field"><label>Mot de passe</label><input type="password" id="loginPwd" placeholder="••••••••"></div>
+            <button class="modal-submit" onclick="submitLogin()">🔐 Se connecter</button>
+            <div class="modal-switch">Pas de compte ?<a onclick="switchModalForm('register')">S'inscrire</a></div>
+        </div>
+        <div id="registerForm" style="display:none">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Créer un compte 🎉</h2>
+            <p>Rejoignez AyitiStay aujourd'hui</p>
+            <div class="modal-field"><label>Prénom & Nom</label><input type="text" id="regName" placeholder="Jean Saintilus"></div>
+            <div class="modal-field"><label>Email</label><input type="email" id="regEmail" placeholder="votre@email.com"></div>
+            <div class="modal-field"><label>Mot de passe</label><input type="password" id="regPwd" placeholder="Minimum 8 caractères"></div>
+            <button class="modal-submit" onclick="submitRegister()">✅ Créer mon compte</button>
+            <div class="modal-switch">Déjà un compte ?<a onclick="switchModalForm('login')">Se connecter</a></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">Ayiti<span>Stay</span></a>
+            <p>La première plateforme de réservation hôtelière dédiée aux établissements haïtiens.</p>
+            <div class="footer-socials">
+                <button class="social-btn">📘</button>
+                <button class="social-btn">📸</button>
+                <button class="social-btn">💬</button>
+                <button class="social-btn">🐦</button>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>🏨 Destinations</h4>
+            <ul>
+                <li><a href="hotels.html?ville=Pétionville">Pétionville</a></li>
+                <li><a href="hotels.html?ville=Port-au-Prince">Port-au-Prince</a></li>
+                <li><a href="hotels.html?ville=Jacmel">Jacmel</a></li>
+                <li><a href="hotels.html?ville=Cap-Haïtien">Cap-Haïtien</a></li>
+                <li><a href="hotels.html?ville=Côte des Arcadins">Côte des Arcadins</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>🔗 Navigation</h4>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="hotels.html">Tous les hôtels</a></li>
+                <li><a href="favoris.html">Mes favoris</a></li>
+                <li><a href="profil.html">Mon profil</a></li>
+                <li><a href="about.html">À propos</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>📬 Newsletter</h4>
+            <p style="font-size:.83rem; opacity:.65; margin-bottom:14px; line-height:1.6">Recevez les meilleures offres hôtelières d'Haïti.</p>
+            <div class="footer-newsletter">
+                <input type="email" id="newsletterEmail" placeholder="votre@email.com">
+                <button onclick="showToast('✅ Abonnement confirmé !')">S'abonner</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2024 AyitiStay · Haïti, W.I. · Tous droits réservés</span>
+        <span>🇭🇹 Fièrement Haïtien · Fait avec ❤️ pour Haïti</span>
+    </div>
+</footer>
+
+<script src="js/shared.js"></script>
+<script src="js/hotels.js"></script>
+</body>
+</html>

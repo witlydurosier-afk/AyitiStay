@@ -1,0 +1,60 @@
+
+.not-logged { text-align:center; padding:90px 20px; }
+.not-logged .nl-icon { font-size:3.5rem; display:block; margin-bottom:16px; }
+.not-logged h2 { font-family:'Playfair Display',serif; color:var(--gold-light); font-size:1.55rem; margin-bottom:10px; }
+.not-logged p  { color:var(--muted); margin-bottom:24px; line-height:1.65; }
+
+.profile-header { background:var(--blue); padding:40px 5vw; color:#fff; display:flex; align-items:center; gap:22px; flex-wrap:wrap; border-bottom:4px solid var(--red); }
+.profile-av { width:78px; height:78px; border-radius:50%; background:var(--red); display:flex; align-items:center; justify-content:center; font-size:1.8rem; font-weight:700; border:3px solid rgba(255,255,255,.35); flex-shrink:0; font-family:'Playfair Display',serif; }
+.profile-info { flex:1; }
+.profile-name  { font-family:'Playfair Display',serif; font-size:1.55rem; margin-bottom:3px; font-weight:700; }
+.profile-email { font-size:.86rem; opacity:.68; margin-bottom:9px; }
+.profile-badges { display:flex; gap:8px; flex-wrap:wrap; }
+.pbadge-gold { background:rgba(210,16,52,.25); color:rgba(255,200,200,1); padding:3px 12px; border-radius:4px; font-size:.74rem; font-weight:600; }
+.pbadge-blue { background:rgba(45,30,47,.45); color:var(--gold-light); padding:3px 12px; border-radius:4px; font-size:.74rem; }
+.profile-logout-btn { margin-left:auto; background:rgba(45,30,47,.5); color:var(--gold-light); border:1px solid rgba(201,169,110,.25); padding:9px 16px; border-radius:var(--radius-sm); font-size:.82rem; font-family:'Inter',sans-serif; transition:background .15s; cursor:pointer; white-space:nowrap; }
+.profile-logout-btn:hover { background:var(--red); border-color:var(--red); }
+
+.profile-grid { padding:28px 5vw; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+.pcard { background:var(--white); border-radius:var(--radius); padding:20px; border:1.5px solid var(--border); box-shadow:var(--shadow); }
+.pcard h3 { font-family:'Playfair Display',serif; color:var(--gold-light); font-size:1.02rem; margin-bottom:14px; padding-bottom:9px; border-bottom:2px solid var(--red); display:inline-block; }
+.pcard-link { display:inline-block; margin-top:12px; font-size:.82rem; color:var(--gold-light); font-weight:600; text-decoration:none; transition:color .15s; }
+.pcard-link:hover { color:var(--red); }
+.empty-msg { color:var(--muted); font-size:.84rem; font-style:italic; }
+
+.booking-item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer; transition:opacity .15s; }
+.booking-item:last-child { border-bottom:none; }
+.booking-item:hover { opacity:.75; }
+.booking-icon { font-size:1.4rem; flex-shrink:0; }
+.booking-hotel { font-weight:600; font-size:.86rem; color:var(--gold-light); margin-bottom:2px; }
+.booking-dates { font-size:.74rem; color:var(--muted); }
+.booking-status { margin-left:auto; padding:3px 9px; border-radius:4px; font-size:.70rem; font-weight:600; white-space:nowrap; background:var(--plum-mid); color:var(--gold-light); }
+
+.fav-item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer; transition:opacity .15s; text-decoration:none; color:inherit; }
+.fav-item:last-child { border-bottom:none; }
+.fav-item:hover { opacity:.72; }
+.fav-icon  { font-size:1.5rem; flex-shrink:0; }
+.fav-name  { font-weight:600; font-size:.86rem; color:var(--gold-light); margin-bottom:2px; }
+.fav-city  { font-size:.74rem; color:var(--muted); }
+.fav-price { margin-left:auto; font-weight:700; font-size:.86rem; color:var(--gold-light); white-space:nowrap; }
+
+.info-form { display:flex; flex-direction:column; gap:11px; }
+.if-field { display:flex; flex-direction:column; gap:4px; }
+.if-field label { font-size:.69rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+.if-field input, .if-field select { padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:'Inter',sans-serif; font-size:.90rem; color:var(--text); outline:none; transition:border-color .15s; background:var(--plum-mist); }
+.if-field input:focus, .if-field select:focus { border-color:var(--blue); }
+.btn-save { background:var(--plum-mid); color:#fff; border:none; padding:10px 20px; border-radius:var(--radius-sm); font-weight:600; font-size:.88rem; font-family:'Inter',sans-serif; align-self:flex-start; transition:background .15s; cursor:pointer; margin-top:4px; }
+.btn-save:hover { background:var(--red); }
+
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.stat-tile { border-radius:var(--radius-sm); padding:16px; text-align:center; color:#fff; }
+.stat-tile.deep  { background:var(--blue); }
+.stat-tile.red   { background:var(--red); }
+.stat-tile.dark  { background:var(--plum-mid); }
+.stat-tile.flag  { background: linear-gradient(90deg, var(--blue) 50%, var(--red) 50%); }
+.st-num { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700; line-height:1; margin-bottom:4px; }
+.st-lbl { font-size:.76rem; opacity:.90; }
+
+@media(max-width:900px){ .profile-grid{grid-template-columns:1fr;} }
+@media(max-width:640px){ .profile-header{flex-direction:column;text-align:center;gap:14px;} .profile-logout-btn{margin-left:0;} }

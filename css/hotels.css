@@ -1,0 +1,51 @@
+
+
+.hotels-hero {
+    background: var(--blue);
+    padding: 24px 5vw;
+    border-bottom: 3px solid var(--red);
+}
+.search-box-hotels {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-md);
+    max-width: 960px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
+    border-top: 3px solid var(--red);
+}
+.sf { flex:1; min-width:140px; }
+.sf label { display:block; font-size:.70rem; font-weight:700; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.5px; }
+.sf input, .sf select { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:'Inter',sans-serif; font-size:.92rem; color:var(--text); background:var(--plum-mist); outline:none; transition:border-color .15s; }
+.sf input:focus, .sf select:focus { border-color:var(--blue); }
+
+.filters-bar {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    padding: 10px 5vw;
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.filters-label { font-size:.78rem; font-weight:700; color:var(--gold-light); white-space:nowrap; margin-right:2px; }
+.chip {
+    border: 1.5px solid var(--border);
+    background: var(--plum-mist); color: var(--text);
+    padding: 6px 12px; border-radius: 4px;
+    font-size: .80rem; cursor: pointer;
+    transition: all .15s; font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+.chip:hover { border-color:var(--gold); color:var(--gold-light); }
+.chip.active { background:var(--plum-mid); color:var(--cream); border-color:var(--plum-mid); }
+.chip.active-red { background:var(--red); color:#fff; border-color:var(--red); }
+
+.sort-select {
+    margin-left: auto;
+    padding: 7px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: .80rem; color: var(--text); background:var(--plum-mist);
+    outline: none; font-family: 'Inter', sans-serif; cursor: pointer;
+}
+.sort-select:focus { border-color:var(--blue); }
+
+.results-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:4px; }

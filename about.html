@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos — AyitiStay</title>
+    <meta name="description" content="Découvrez l'histoire, la mission et l'équipe derrière AyitiStay, la première plateforme de réservation hôtelière haïtienne.">
+
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+              <p style="color: white;">Ayiti<span>Stay</span></p>
+        <span class="logo-ht">🇭🇹 HT</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html"   class="nav-link">🏠 Accueil</a>
+        <a href="hotels.html"  class="nav-link">🔍 Hôtels</a>
+        <a href="favoris.html" class="nav-link hide-mobile">❤️ Favoris</a>
+        <a href="about.html"   class="nav-link active">ℹ️ À propos</a>
+
+        <div id="navAuthZone" style="display:flex; gap:6px; align-items:center;">
+            <button class="nav-btn" onclick="showModal('login')">Connexion</button>
+            <button class="nav-btn" style="background:rgba(78,42,79,.45); border:1px solid rgba(201,169,110,.28); color:var(--gold-light);" onclick="showModal('register')">Inscription</button>
+        </div>
+        <div id="navUserZone" style="display:none; gap:6px; align-items:center;">
+            <div class="nav-avatar" id="navInitials" onclick="window.location.href='profil.html'">JS</div>
+            <span id="navUserName" onclick="window.location.href='profil.html'" style="cursor:pointer;">Jean S.</span>
+            <button class="nav-btn-outline" id="navLogoutBtn">Déco</button>
+        </div>
+    </div>
+</nav>
+
+<section class="about-hero">
+    <span class="about-tag">🇭🇹 Notre Histoire</span>
+    <h1>À propos d'<em>AyitiStay</em></h1>
+    <p>
+        La première plateforme de réservation hôtelière dédiée exclusivement
+        aux établissements haïtiens. Parce qu'Haïti mérite d'être découverte
+        dans toute sa splendeur.
+    </p>
+</section>
+
+<section class="stats-section">
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-big">16+</div>
+            <div class="stat-label">Hôtels partenaires</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-big">8</div>
+            <div class="stat-label">Destinations couvertes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-big">2024</div>
+            <div class="stat-label">Année de fondation</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-big">100%</div>
+            <div class="stat-label">Made in Haïti</div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-white">
+    <div class="mission-layout">
+        <div class="mission-text">
+            <span class="section-tag">🎯 Notre Mission</span>
+            <h2 class="section-title">Mettre Haïti sur la carte du tourisme mondial</h2>
+
+            <p>
+                AyitiStay est née d'un constat simple : Haïti possède des hôtels
+                extraordinaires, des paysages à couper le souffle, une culture riche
+                et une hospitalité légendaire — mais il manquait une plateforme dédiée,
+                moderne et fiable pour permettre aux voyageurs de les découvrir et de
+                les réserver facilement.
+            </p>
+
+            <p>
+                Notre mission est de promouvoir le tourisme haïtien, de soutenir les
+                hôtels locaux, et d'offrir aux voyageurs — haïtiens et internationaux —
+                la meilleure expérience de réservation possible. Chaque réservation faite
+                sur AyitiStay contribue directement à l'économie haïtienne.
+            </p>
+
+            <p>
+                Nous croyons fermement qu'Haïti, premier État noir libre du monde et
+                berceau de la Révolution de 1804, mérite d'être au centre de la carte
+                touristique des Caraïbes. AyitiStay est notre contribution à cette
+                renaissance.
+            </p>
+
+            <a href="hotels.html" class="btn-primary" style="display:inline-block; margin-top:20px; padding:12px 28px; text-decoration:none;">
+                Explorer les hôtels →
+            </a>
+        </div>
+
+        <div class="mission-visual">
+            <div class="mission-card">
+                <div class="mc-icon">🇭🇹</div>
+                <div class="mc-title">Premier État noir libre</div>
+                <div class="mc-desc">Haïti a déclaré son indépendance le 1er janvier 1804, devenant la première nation noire libre du monde.</div>
+            </div>
+            <div class="mission-card">
+                <div class="mc-icon">🏔️</div>
+                <div class="mc-title">Ayiti — Terre des hautes montagnes</div>
+                <div class="mc-desc">Le nom "Ayiti" vient de la langue taïno et signifie "terre des hautes montagnes". Un pays aussi beau que son nom.</div>
+            </div>
+            <div class="mission-card">
+                <div class="mc-icon">🌊</div>
+                <div class="mc-title">Perle des Antilles</div>
+                <div class="mc-desc">Avec 1 771 km de côtes, des plages turquoise et une biodiversité exceptionnelle, Haïti mérite son titre de Perle des Antilles.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <span class="section-tag" style="margin-bottom:8px; display:block">💡 Nos Valeurs</span>
+    <h2 class="section-title">Les principes qui guident notre travail</h2>
+    <p class="section-sub">Ce en quoi nous croyons profondément</p>
+
+    <div class="values-grid">
+
+        <div class="value-card">
+            <div class="value-icon">🇭🇹</div>
+            <h3>Fierté Haïtienne</h3>
+            <p>Nous célébrons la culture, l'histoire et le patrimoine haïtien à travers chaque aspect de notre plateforme.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <h3>Confiance & Transparence</h3>
+            <p>Chaque hôtel est personnellement visité et vérifié. Nous ne publions que des établissements que nous recommandons sincèrement.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">🌿</div>
+            <h3>Tourisme Responsable</h3>
+            <p>Nous encourageons un tourisme respectueux de l'environnement haïtien et bénéfique pour les communautés locales.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">⚡</div>
+            <h3>Innovation Locale</h3>
+            <p>Nous utilisons la technologie moderne pour offrir l'expérience de réservation la plus simple et intuitive possible.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">💎</div>
+            <h3>Excellence</h3>
+            <p>De la sélection des hôtels au service client, nous visons l'excellence dans tout ce que nous faisons.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">🌍</div>
+            <h3>Ouverture au Monde</h3>
+            <p>Nous accueillons les voyageurs de tous les continents et facilitons la découverte d'Haïti à l'international.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section section-white">
+    <span class="section-tag" style="margin-bottom:8px; display:block">👥 Notre Équipe</span>
+    <h2 class="section-title">Les personnes derrière AyitiStay</h2>
+    <p class="section-sub">Une équipe passionnée, 100% haïtienne</p>
+
+    <div class="team-grid">
+
+        <div class="team-card">
+            <div class="team-av" style="background: linear-gradient(135deg, #1a3a55, #2a5a7a)">👨‍💼</div>
+            <div class="team-name">Witly DUROSIER</div>
+            <div class="team-role">Fondateur & CEO</div>
+            <p class="team-bio">
+                Ex-directeur hôtelier avec 15 ans d'expérience dans l'industrie touristique haïtienne.
+                Visionnaire du tourisme caribéen.
+            </p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-av" style="background: linear-gradient(135deg, #3a1a55, #5a2a7a)">👩‍💻</div>
+            <div class="team-name">Richecarde JUSTE</div>
+            <div class="team-role">Directrice Technique</div>
+            <p class="team-bio">
+
+                Spécialiste des plateformes web et applications mobiles.
+            </p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-av" style="background: linear-gradient(135deg, #1a4535, #2a6a55)">👨‍🎨</div>
+            <div class="team-name">Christian FERDELUS</div>
+            <div class="team-role">Directeur Créatif</div>
+            <p class="team-bio">
+                Designer passionné d'esthétique haïtienne et caribéenne.
+                Ancien directeur artistique d'une agence primée à Pétionville.
+            </p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-av" style="background: linear-gradient(135deg, #553a1a, #7a5a2a)">👩‍💼</div>
+            <div class="team-name">David DUVAL</div>
+            <div class="team-role">Responsable Partenariats</div>
+            <p class="team-bio">
+                En charge des relations avec les hôtels partenaires.
+                Ancienne guide touristique ayant parcouru tout Haïti.
+            </p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-av" style="background: linear-gradient(135deg, #1a3555, #2a5575)">👨‍📞</div>
+            <div class="team-name">Monterose PAUL</div>
+            <div class="team-role">Responsable Service Client</div>
+            <p class="team-bio">
+                Disponible 7j/7 pour accompagner les voyageurs.
+                Maîtrise le créole, le français, l'anglais et l'espagnol.
+            </p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-av" style="background: linear-gradient(135deg, #4a1a2a, #7a2a4a)">👩‍📊</div>
+            <div class="team-name">Aliya PASCAL</div>
+            <div class="team-role">Responsable Marketing</div>
+            <p class="team-bio">
+                Ambassadrice du tourisme haïtien au sein de la diaspora.
+                Gère les réseaux sociaux et les campagnes digitales.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <span class="section-tag" style="margin-bottom:8px; display:block">📞 Contact</span>
+    <h2 class="section-title">Nous Contacter</h2>
+    <p class="section-sub">Notre équipe est disponible 7 jours sur 7</p>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>Téléphone</h3>
+            <p>+509 38715845</p>
+            <p>+509 37673432</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>Email</h3>
+            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2f464149406f4e56465b465c5b4e5601475b">[email&#160;protected]</a></p>
+            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3a494f4a4a55484e7a5b43534e53494e5b4314524e">[email&#160;protected]</a></p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>Adresse</h3>
+            <p>Rue Lamarre, Pétionville</p>
+            <p>Haïti, W.I.</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">💬</div>
+            <h3>WhatsApp</h3>
+            <p>+509 3871 58 45</p>
+            <p style="font-size:.82rem; opacity:.7">Réponse en moins d'1h</p>
+        </div>
+
+    </div>
+
+    
+    <div class="contact-form-wrap">
+        <h3>Envoyez-nous un message</h3>
+        <div class="contact-form">
+            <div class="cf-row">
+                <div class="cf-field">
+                    <label>Votre nom</label>
+                    <input type="text" id="cfName" placeholder="Jean Saintilus">
+                </div>
+                <div class="cf-field">
+                    <label>Votre email</label>
+                    <input type="email" id="cfEmail" placeholder="jean@email.com">
+                </div>
+            </div>
+            <div class="cf-field">
+                <label>Sujet</label>
+                <input type="text" id="cfSubject" placeholder="Question sur une réservation, partenariat…">
+            </div>
+            <div class="cf-field">
+                <label>Message</label>
+                <textarea id="cfMessage" rows="5" placeholder="Écrivez votre message ici…"></textarea>
+            </div>
+            <button class="btn-coral" onclick="sendContactForm()">
+                📨 Envoyer le message
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="haiti-banner">
+    <div class="hb-content">
+        <h2>🇭🇹 Haïti, Perle des Antilles</h2>
+        <p>
+            Haïti est la première nation noire libre du monde, une île d'une beauté
+            stupéfiante avec des plages turquoise, des montagnes majestueuses, une
+            cuisine créole incomparable et une culture vibrante. Venez découvrir pourquoi
+            nos ancêtres l'appelaient "Ayiti" — Terre des hautes montagnes.
+        </p>
+        <a href="hotels.html" class="btn-coral">
+            Réserver mon hôtel maintenant
+        </a>
+    </div>
+</section>
+
+<div class="modal-overlay" id="authModal">
+    <div class="modal">
+        <div id="loginForm">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Bienvenue 👋</h2>
+            <p>Connectez-vous pour gérer vos réservations</p>
+            <div class="modal-field"><label>Email</label><input type="email" id="loginEmail" placeholder="votre@email.com"></div>
+            <div class="modal-field"><label>Mot de passe</label><input type="password" id="loginPwd" placeholder="••••••••"></div>
+            <button class="modal-submit" onclick="submitLogin()">🔐 Se connecter</button>
+            <div class="modal-switch">Pas de compte ?<a onclick="switchModalForm('register')">S'inscrire gratuitement</a></div>
+        </div>
+        <div id="registerForm" style="display:none">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Créer un compte 🎉</h2>
+            <p>Rejoignez AyitiStay aujourd'hui</p>
+            <div class="modal-field"><label>Prénom & Nom</label><input type="text" id="regName" placeholder="Jean Saintilus"></div>
+            <div class="modal-field"><label>Email</label><input type="email" id="regEmail" placeholder="votre@email.com"></div>
+            <div class="modal-field"><label>Mot de passe</label><input type="password" id="regPwd" placeholder="Minimum 8 caractères"></div>
+            <button class="modal-submit" onclick="submitRegister()">✅ Créer mon compte</button>
+            <div class="modal-switch">Déjà un compte ?<a onclick="switchModalForm('login')">Se connecter</a></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">Ayiti<span>Stay</span></a>
+            <p>La première plateforme de réservation hôtelière dédiée aux établissements haïtiens. Découvrez Haïti avec confiance.</p>
+            <div class="footer-socials">
+                <button class="social-btn" title="Facebook">📘</button>
+                <button class="social-btn" title="Instagram">📸</button>
+                <button class="social-btn" title="WhatsApp">💬</button>
+                <button class="social-btn" title="Twitter / X">🐦</button>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>🏨 Destinations</h4>
+            <ul>
+                <li><a href="hotels.html?ville=Pétionville">Pétionville</a></li>
+                <li><a href="hotels.html?ville=Port-au-Prince">Port-au-Prince</a></li>
+                <li><a href="hotels.html?ville=Jacmel">Jacmel</a></li>
+                <li><a href="hotels.html?ville=Cap-Haïtien">Cap-Haïtien</a></li>
+                
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>🔗 Navigation</h4>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="hotels.html">Tous les hôtels</a></li>
+                <li><a href="favoris.html">Mes favoris</a></li>
+                <li><a href="profil.html">Mon profil</a></li>
+                <li><a href="about.html">À propos</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>📬 Newsletter</h4>
+            <p style="font-size:.83rem; opacity:.65; margin-bottom:14px; line-height:1.6">
+                Recevez les meilleures offres hôtelières d'Haïti directement dans votre boîte mail.
+            </p>
+            <div class="footer-newsletter">
+                <input type="email" id="newsletterEmail" placeholder="votre@email.com">
+                <button onclick="showToast('✅ Abonnement confirmé !')">S'abonner</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2024 AyitiStay · Haïti, W.I. NextGen DEV · Tous droits réservés</span>
+        <span>Fièrement Haïtien · i</span>
+    </div>
+</footer>
+
+<script src="js/shared.js"></script>
+<script src="js/about.js"></script>
+</body>
+</html>

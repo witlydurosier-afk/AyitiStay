@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Hôtel — AyitiStay</title>
+
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/hotel-detail.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">      <p style="color: white;">Ayiti<span>Stay</span></p><span class="logo-ht">🇭🇹 HT</span></a>
+    <div class="nav-links">
+        <a href="index.html"   class="nav-link">🏠 Accueil</a>
+        <a href="hotels.html"  class="nav-link">🔍 Hôtels</a>
+        <a href="favoris.html" class="nav-link hide-mobile">❤️ Favoris</a>
+        <a href="about.html"   class="nav-link hide-mobile">ℹ️ À propos</a>
+        <div id="navAuthZone" style="display:flex; gap:6px; align-items:center;">
+            <button class="nav-btn" onclick="showModal('login')">Connexion</button>
+        </div>
+        <div id="navUserZone" style="display:none; gap:6px; align-items:center;">
+            <div class="nav-avatar" id="navInitials" onclick="window.location.href='profil.html'">JS</div>
+            <span id="navUserName" onclick="window.location.href='profil.html'" style="cursor:pointer;">Jean S.</span>
+            <button class="nav-btn-outline" id="navLogoutBtn">Déco</button>
+        </div>
+    </div>
+</nav>
+
+<div class="detail-hero" id="detailHero">
+    <div class="detail-hero-bg" id="heroBg"></div>
+    <div class="detail-hero-overlay"></div>
+    <div class="detail-hero-info">
+        <a href="hotels.html" class="back-btn">← Retour aux résultats</a>
+        <div class="stars" id="heroStars"></div>
+        <h1 id="heroName">Chargement…</h1>
+        <div class="hero-meta">
+            <span id="heroLocation"></span>
+            <span class="hero-score" id="heroScore"></span>
+        </div>
+    </div>
+</div>
+
+<div class="detail-layout">
+
+    
+    <div class="detail-main">
+
+        
+        <div class="card-box">
+            <h2>📖 À propos de l'hôtel</h2>
+            <p id="hotelDesc" class="hotel-long-desc"></p>
+
+            
+            <div class="badges" id="hotelBadges" style="margin-top:14px"></div>
+
+            
+            <div class="hotel-contact" id="hotelContact"></div>
+        </div>
+
+        
+        <div class="card-box">
+            <h2>🛎️ Équipements & Services</h2>
+            <div class="amenities-grid" id="hotelAmenities"></div>
+        </div>
+
+        
+        <div class="card-box">
+            <div class="gallery-header">
+                <h2>📸 Galerie Photos</h2>
+                <span class="gallery-count" id="galleryCount">42 photos</span>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                
+            </div>
+        </div>
+
+        
+        <div class="card-box">
+            <h2>🛏️ Chambres Disponibles</h2>
+            <div id="roomsList">
+                
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="detail-sidebar">
+
+        <div class="booking-card">
+            <h3>📋 Réserver votre chambre</h3>
+
+            <div class="bf">
+                <label>Arrivée</label>
+                <input type="date" id="bookCheckin" onchange="calculatePrice()">
+            </div>
+
+            <div class="bf">
+                <label>Départ</label>
+                <input type="date" id="bookCheckout" onchange="calculatePrice()">
+            </div>
+
+            <div class="bf">
+                <label>Type de chambre</label>
+                <select id="bookRoom" onchange="calculatePrice()">
+                    
+                </select>
+            </div>
+
+            <div class="bf">
+                <label>Voyageurs</label>
+                <select id="bookGuests">
+                    <option>1 adulte</option>
+                    <option selected>2 adultes</option>
+                    <option>2 adultes, 1 enfant</option>
+                    <option>2 adultes, 2 enfants</option>
+                </select>
+            </div>
+
+            
+            <div class="price-summary" id="priceSummary" style="display:none">
+                <div class="price-row"><span id="priceNights">2 nuits × $150</span><span id="priceSubtotal">$300</span></div>
+                <div class="price-row"><span>Taxes & frais (15%)</span><span id="priceTax">$45</span></div>
+                <div class="price-row total"><span>Total</span><span id="priceTotal">$345</span></div>
+            </div>
+
+            <button class="btn-book" onclick="doBooking()">✅ Réserver maintenant</button>
+
+            <p class="booking-note">
+                ✓ Confirmation immédiate &nbsp;·&nbsp; ✓ Annulation 24h gratuite
+            </p>
+        </div>
+
+        
+        <div class="card-box" style="margin-top:16px; text-align:center">
+            <h2>🗺 Localisation</h2>
+            <div class="map-placeholder" id="mapPlaceholder">
+                <span>📍</span>
+            </div>
+            <p class="map-address" id="mapAddress"></p>
+        </div>
+
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <button class="lb-prev"  onclick="lbNavigate(-1)">‹</button>
+
+    <div class="lb-content">
+        <div class="lb-image" id="lbImage">🏨</div>
+        <div class="lb-title"   id="lbTitle">Photo</div>
+        <div class="lb-hotel"   id="lbHotel"></div>
+        <div class="lb-counter" id="lbCounter">1 / 42</div>
+    </div>
+
+    <button class="lb-next" onclick="lbNavigate(+1)">›</button>
+</div>
+
+<div class="modal-overlay" id="authModal">
+    <div class="modal">
+        <div id="loginForm">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Bienvenue 👋</h2>
+            <p>Connectez-vous pour réserver</p>
+            <div class="modal-field"><label>Email</label><input type="email" id="loginEmail" placeholder="votre@email.com"></div>
+            <div class="modal-field"><label>Mot de passe</label><input type="password" id="loginPwd" placeholder="••••••••"></div>
+            <button class="modal-submit" onclick="submitLogin()">🔐 Se connecter</button>
+            <div class="modal-switch">Pas de compte ?<a onclick="switchModalForm('register')">S'inscrire</a></div>
+        </div>
+        <div id="registerForm" style="display:none">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Créer un compte 🎉</h2>
+            <p>Rejoignez AyitiStay aujourd'hui</p>
+            <div class="modal-field"><label>Prénom & Nom</label><input type="text" id="regName" placeholder="Jean Saintilus"></div>
+            <div class="modal-field"><label>Email</label><input type="email" id="regEmail" placeholder="votre@email.com"></div>
+            <div class="modal-field"><label>Mot de passe</label><input type="password" id="regPwd" placeholder="Minimum 8 caractères"></div>
+            <button class="modal-submit" onclick="submitRegister()">✅ Créer mon compte</button>
+            <div class="modal-switch">Déjà un compte ?<a onclick="switchModalForm('login')">Se connecter</a></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">Ayiti<span>Stay</span></a>
+            <p>La première plateforme de réservation hôtelière dédiée aux établissements haïtiens.</p>
+            <div class="footer-socials">
+                <button class="social-btn">📘</button><button class="social-btn">📸</button>
+                <button class="social-btn">💬</button><button class="social-btn">🐦</button>
+            </div>
+        </div>
+        <div class="footer-col"><h4>🏨 Destinations</h4><ul>
+            <li><a href="hotels.html?ville=Pétionville">Pétionville</a></li>
+            <li><a href="hotels.html?ville=Jacmel">Jacmel</a></li>
+            <li><a href="hotels.html?ville=Cap-Haïtien">Cap-Haïtien</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>🔗 Navigation</h4><ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="hotels.html">Tous les hôtels</a></li>
+            <li><a href="about.html">À propos</a></li>
+        </ul></div>
+        <div class="footer-col">
+            <h4>📬 Newsletter</h4>
+            <div class="footer-newsletter">
+                <input type="email" placeholder="votre@email.com">
+                <button onclick="showToast('✅ Abonnement confirmé !')">S'abonner</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2024 AyitiStay · Haïti, W.I.</span>
+        <span>🇭🇹 Fièrement Haïtien</span>
+    </div>
+</footer>
+
+<script src="js/shared.js"></script>
+<script src="js/hotel-detail.js"></script>
+</body>
+</html>

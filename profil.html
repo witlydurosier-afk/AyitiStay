@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil — AyitiStay</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/profil.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        Ayiti<span>Stay</span>
+        <span class="logo-ht">🇭🇹 HT</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html"   class="nav-link">🏠 Accueil</a>
+        <a href="hotels.html"  class="nav-link">🔍 Hôtels</a>
+        <a href="favoris.html" class="nav-link hide-mobile">❤️ Favoris</a>
+        <a href="about.html"   class="nav-link hide-mobile">ℹ️ À propos</a>
+
+        <div id="navAuthZone" style="display:flex; gap:6px; align-items:center;">
+            <button class="nav-btn" onclick="showModal('login')">Connexion</button>
+            <button class="nav-btn" style="background:rgba(78,42,79,.45); border:1px solid rgba(201,169,110,.28); color:var(--gold-light);" onclick="showModal('register')">Inscription</button>
+        </div>
+        <div id="navUserZone" style="display:none; gap:6px; align-items:center;">
+            <div class="nav-avatar" id="navInitials">JS</div>
+            <span id="navUserName" style="cursor:pointer; color:rgba(255,255,255,.85); font-size:.84rem;">Jean S.</span>
+            <button class="nav-btn-outline" id="navLogoutBtn">Déco</button>
+        </div>
+    </div>
+</nav>
+
+<div id="notLoggedSection" style="display:none">
+    <div class="not-logged">
+        <div class="nl-icon">🔐</div>
+        <h2>Connectez-vous pour accéder à votre profil</h2>
+        <p>Gérez vos réservations, vos favoris et vos informations personnelles.</p>
+        <button class="btn-primary" onclick="showModal('login')">Se connecter</button>
+        <button class="btn-outline" style="margin-left:12px" onclick="showModal('register')">Créer un compte</button>
+    </div>
+</div>
+
+<div id="loggedSection" style="display:none">
+
+    
+    <div class="profile-header">
+        <div class="profile-av" id="profileAv">JS</div>
+        <div class="profile-info">
+            <div class="profile-name"  id="profileName">Jean Saintilus</div>
+            <div class="profile-email" id="profileEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="731916121d33161e121a1f5d101c1e">[email&#160;protected]</a></div>
+            <div class="profile-badges">
+                <span class="pbadge-gold">⭐ Membre Gold</span>
+                <span class="pbadge-blue" id="profileBkgCount">0 séjour</span>
+            </div>
+        </div>
+        <button class="profile-logout-btn" id="profileLogoutBtn">🚪 Déconnexion</button>
+    </div>
+
+    
+    <div class="profile-grid">
+
+        
+        <div class="pcard">
+            <h3>📅 Mes Réservations</h3>
+            <div id="profileBookings">
+                <p class="empty-msg">Aucune réservation pour le moment.</p>
+            </div>
+        </div>
+
+        
+        <div class="pcard">
+            <h3>❤️ Mes Favoris</h3>
+            <div id="profileFavs">
+                <p class="empty-msg">Aucun favori pour le moment.</p>
+            </div>
+            <a href="favoris.html" class="pcard-link">Voir tous mes favoris →</a>
+        </div>
+
+        
+        <div class="pcard">
+            <h3>⚙️ Mes Informations</h3>
+            <div class="info-form">
+
+                <div class="if-field">
+                    <label>Prénom & Nom</label>
+                    <input type="text" id="editName" placeholder="Jean Saintilus">
+                </div>
+
+                <div class="if-field">
+                    <label>Email</label>
+                    <input type="email" id="editEmail" placeholder="jean@email.com">
+                </div>
+
+                <div class="if-field">
+                    <label>Téléphone</label>
+                    <input type="text" id="editPhone" placeholder="+509 3700-0000">
+                </div>
+
+                <div class="if-field">
+                    <label>Nationalité</label>
+                    <select id="editNat">
+                        <option value="ht" selected>🇭🇹 Haïtienne</option>
+                        <option value="us">🇺🇸 Américaine</option>
+                        <option value="fr">🇫🇷 Française</option>
+                        <option value="ca">🇨🇦 Canadienne</option>
+                        <option value="other">Autre</option>
+                    </select>
+                </div>
+
+                <button class="btn-save" onclick="saveProfile()">💾 Sauvegarder</button>
+            </div>
+        </div>
+
+        
+        <div class="pcard">
+            <h3>📊 Mes Statistiques</h3>
+            <div class="stats-grid">
+                <div class="stat-tile deep">
+                    <div class="st-num" id="statBkgs">0</div>
+                    <div class="st-lbl">Séjours</div>
+                </div>
+                <div class="stat-tile gold">
+                    <div class="st-num" id="statFavs">0</div>
+                    <div class="st-lbl">Favoris</div>
+                </div>
+                <div class="stat-tile green">
+                    <div class="st-num" id="statSpent">$0</div>
+                    <div class="st-lbl">Total dépensé</div>
+                </div>
+                <div class="stat-tile coral">
+                    <div class="st-num">🇭🇹</div>
+                    <div class="st-lbl">Haïti First</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal-overlay" id="authModal">
+    <div class="modal">
+
+        <div id="loginForm">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Bienvenue 👋</h2>
+            <p>Connectez-vous pour accéder à votre profil</p>
+            <div class="modal-field">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="votre@email.com">
+            </div>
+            <div class="modal-field">
+                <label>Mot de passe</label>
+                <input type="password" id="loginPwd" placeholder="••••••••">
+            </div>
+            <button class="modal-submit" onclick="submitLoginAndReload()">🔐 Se connecter</button>
+            <div class="modal-switch">
+                Pas de compte ?<a onclick="switchModalForm('register')">S'inscrire gratuitement</a>
+            </div>
+        </div>
+
+        <div id="registerForm" style="display:none">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Créer un compte 🎉</h2>
+            <p>Rejoignez AyitiStay et découvrez Haïti</p>
+            <div class="modal-field">
+                <label>Prénom & Nom</label>
+                <input type="text" id="regName" placeholder="Jean Saintilus">
+            </div>
+            <div class="modal-field">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="votre@email.com">
+            </div>
+            <div class="modal-field">
+                <label>Mot de passe</label>
+                <input type="password" id="regPwd" placeholder="Minimum 8 caractères">
+            </div>
+            <button class="modal-submit" onclick="submitRegisterAndReload()">✅ Créer mon compte</button>
+            <div class="modal-switch">
+                Déjà un compte ?<a onclick="switchModalForm('login')">Se connecter</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">      <p style="color: white;">Ayiti<span>Stay</span></p></a>
+            <p>La première plateforme de réservation hôtelière dédiée aux établissements haïtiens.</p>
+            <div class="footer-socials">
+                <button class="social-btn">📘</button>
+                <button class="social-btn">📸</button>
+                <button class="social-btn">💬</button>
+                <button class="social-btn">🐦</button>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>🏨 Destinations</h4>
+            <ul>
+                <li><a href="hotels.html?ville=Pétionville">Pétionville</a></li>
+                <li><a href="hotels.html?ville=Port-au-Prince">Port-au-Prince</a></li>
+                <li><a href="hotels.html?ville=Jacmel">Jacmel</a></li>
+                <li><a href="hotels.html?ville=Cap-Haïtien">Cap-Haïtien</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>🔗 Navigation</h4>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="hotels.html">Tous les hôtels</a></li>
+                <li><a href="favoris.html">Mes favoris</a></li>
+                <li><a href="about.html">À propos</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>📬 Newsletter</h4>
+            <p style="font-size:.83rem; opacity:.65; margin-bottom:14px; line-height:1.6">
+                Recevez les meilleures offres hôtelières d'Haïti.
+            </p>
+            <div class="footer-newsletter">
+                <input type="email" placeholder="votre@email.com">
+                <button onclick="showToast('✅ Abonnement confirmé !')">S'abonner</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2024 AyitiStay · Haïti, W.I. · Tous droits réservés</span>
+        <span>Fièrement Haïtien · Fait avec passion pour Haïti</span>
+    </div>
+</footer>
+
+<script src="js/shared.js"></script>
+<script src="js/profil.js"></script>
+</body>
+</html>

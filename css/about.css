@@ -1,0 +1,82 @@
+
+
+.about-hero { background:var(--blue); padding:80px 5vw 60px; text-align:center; color:#fff; position:relative; overflow:hidden; }
+.about-hero::after { content:''; display:block; position:absolute; bottom:0; left:0; right:0; height:5px; background:var(--red); }
+.about-tag { display:inline-block; background:var(--red); color:#fff; padding:4px 16px; border-radius:4px; font-size:.72rem; font-weight:700; margin-bottom:16px; letter-spacing:1.2px; text-transform:uppercase; position:relative; }
+.about-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3rem); font-weight:700; line-height:1.15; margin-bottom:14px; position:relative; }
+.about-hero h1 em { color:var(--red); font-style:italic; }
+.about-hero p { color:rgba(255,255,255,.75); font-size:1.02rem; line-height:1.7; max-width:600px; margin:0 auto; position:relative; }
+
+.stats-section { background:var(--off-white); padding:0 5vw; }
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); background:var(--white); border-radius:0 0 var(--radius) var(--radius); box-shadow:var(--shadow); overflow:hidden; border:1.5px solid var(--border); border-top:none; }
+.stat-card { padding:28px 20px; text-align:center; border-right:1px solid var(--border); }
+.stat-card:last-child { border-right:none; }
+.stat-big { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; color:var(--gold-light); line-height:1; margin-bottom:5px; }
+.stat-label { font-size:.80rem; color:var(--muted); font-weight:500; }
+
+.section-tag { display:inline-block; background:var(--red-light); color:var(--red); padding:4px 14px; border-radius:4px; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px; }
+
+.mission-layout { display:grid; grid-template-columns:1fr 380px; gap:44px; align-items:start; }
+.mission-text h2 { font-family:'Playfair Display',serif; font-size:1.55rem; color:var(--gold-light); margin-bottom:16px; line-height:1.3; }
+.mission-text p { color:var(--muted); font-size:.93rem; line-height:1.75; margin-bottom:13px; }
+.mission-visual { display:flex; flex-direction:column; gap:12px; }
+.mission-card { background:var(--white); border-radius:var(--radius); padding:16px; border:1.5px solid var(--border); border-left:3px solid var(--blue); transition:box-shadow .2s; }
+.mission-card:hover { box-shadow:var(--shadow); }
+.mission-card:nth-child(even) { border-left-color:var(--red); }
+.mc-icon { font-size:1.7rem; margin-bottom:7px; }
+.mc-title { font-family:'Playfair Display',serif; font-size:.93rem; font-weight:600; color:var(--gold-light); margin-bottom:5px; }
+.mc-desc  { font-size:.81rem; color:var(--muted); line-height:1.6; }
+
+.values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:8px; }
+.value-card { background:var(--white); border-radius:var(--radius); padding:22px; border:1.5px solid var(--border); border-top:3px solid var(--blue); transition:box-shadow .2s, transform .2s; }
+.value-card:hover { box-shadow:var(--shadow); transform:translateY(-2px); }
+.value-card:nth-child(even) { border-top-color:var(--red); }
+.value-icon { font-size:1.9rem; margin-bottom:10px; }
+.value-card h3 { font-family:'Playfair Display',serif; font-size:.95rem; color:var(--gold-light); margin-bottom:7px; }
+.value-card p  { font-size:.82rem; color:var(--muted); line-height:1.65; }
+
+.team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px; }
+.team-card { background:var(--off-white); border-radius:var(--radius); padding:22px; border:1.5px solid var(--border); text-align:center; transition:box-shadow .2s; }
+.team-card:hover { box-shadow:var(--shadow); }
+.team-av { width:68px; height:68px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.9rem; margin:0 auto 14px; border:3px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.14); }
+.team-av-blue { background:var(--blue); }
+.team-av-red  { background:var(--red); }
+.team-name { font-family:'Playfair Display',serif; font-size:.97rem; font-weight:600; color:var(--gold-light); margin-bottom:3px; }
+.team-role { font-size:.73rem; color:var(--red); font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px; }
+.team-bio  { font-size:.81rem; color:var(--muted); line-height:1.62; }
+
+.contact-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:36px; }
+.contact-card { background:var(--white); border-radius:var(--radius); padding:20px; text-align:center; border:1.5px solid var(--border); border-bottom:3px solid var(--red); transition:box-shadow .2s; }
+.contact-card:hover { box-shadow:var(--shadow); }
+.contact-card:nth-child(odd) { border-bottom-color:var(--blue); }
+.contact-icon { font-size:1.9rem; margin-bottom:9px; }
+.contact-card h3 { font-family:'Playfair Display',serif; color:var(--gold-light); font-size:.94rem; margin-bottom:7px; }
+.contact-card p  { font-size:.83rem; color:var(--muted); line-height:1.6; }
+
+.contact-form-wrap { background:var(--white); border-radius:var(--radius); padding:28px; border:1.5px solid var(--border); box-shadow:var(--shadow); max-width:760px; margin:0 auto; border-top:3px solid var(--blue); }
+.contact-form-wrap h3 { font-family:'Playfair Display',serif; color:var(--gold-light); font-size:1.12rem; margin-bottom:18px; }
+.contact-form { display:flex; flex-direction:column; gap:13px; }
+.cf-row { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.cf-field { display:flex; flex-direction:column; gap:4px; }
+.cf-field label { font-size:.69rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+.cf-field input, .cf-field textarea { padding:10px 13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:'Inter',sans-serif; font-size:.91rem; color:var(--text); outline:none; transition:border-color .15s; resize:vertical; background:var(--plum-mist); }
+.cf-field input:focus, .cf-field textarea:focus { border-color:var(--blue); }
+
+.haiti-banner { background:var(--blue); padding:64px 5vw; text-align:center; color:#fff; border-top:5px solid var(--red); }
+.hb-content { max-width:650px; margin:0 auto; }
+.hb-content h2 { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,4vw,2.3rem); margin-bottom:14px; }
+.hb-content p  { color:rgba(255,255,255,.75); font-size:.97rem; line-height:1.76; margin-bottom:26px; }
+
+@media(max-width:900px){
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+    .mission-layout{grid-template-columns:1fr; gap:26px;}
+    .values-grid{grid-template-columns:repeat(2,1fr);}
+    .team-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:640px){
+    .values-grid{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:1fr;}
+    .cf-row{grid-template-columns:1fr;}
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+}
